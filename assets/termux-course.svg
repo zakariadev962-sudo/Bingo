@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b13"/><stop offset="1" stop-color="#101512"/></linearGradient></defs>
+<rect width="900" height="420" fill="url(#g)"/>
+<rect x="150" y="65" width="600" height="285" rx="22" fill="#090d0b" stroke="#35e889" stroke-width="4"/>
+<rect x="150" y="65" width="600" height="48" rx="18" fill="#1b2b22"/>
+<circle cx="185" cy="89" r="8" fill="#f16b6b"/><circle cx="213" cy="89" r="8" fill="#f2c15c"/><circle cx="241" cy="89" r="8" fill="#42d987"/>
+<text x="450" y="92" font-family="monospace" font-size="22" text-anchor="middle" fill="#dcebe1">TERMUX</text>
+<g font-family="monospace" font-size="28" fill="#45f28e">
+<text x="205" y="175">$ pkg update</text><text x="205" y="225">$ python</text><text x="205" y="275">$ learn &amp; build_</text>
+</g>
+<text x="450" y="390" font-family="monospace" font-size="28" text-anchor="middle" fill="#c8d7ce">ANDROID TERMINAL • BASICS</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101b2b"/><stop offset="1" stop-color="#080d12"/></linearGradient></defs>
+<rect width="900" height="420" fill="url(#g)"/>
+<circle cx="710" cy="205" r="145" fill="#1b293b" opacity=".65"/>
+<path d="M380 95h-75c-42 0-75 34-75 75v52h150v-35h-95v-20c0-15 12-27 27-27h68z" fill="#3776ab"/>
+<path d="M520 325h75c42 0 75-34 75-75v-52H520v35h95v20c0 15-12 27-27 27h-68z" fill="#ffd343"/>
+<rect x="310" y="145" width="280" height="130" rx="18" fill="#0b1118" stroke="#5a7188" stroke-width="5"/>
+<text x="450" y="225" font-family="monospace" font-size="62" text-anchor="middle" fill="#f5f7fa">Py</text>
+<text x="450" y="365" font-family="monospace" font-size="30" text-anchor="middle" fill="#d9e3ef">PYTHON • BEGINNER</text>
+</svg>
