@@ -1,150 +1,23 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b09">
-<meta name="description" content="Zakaria MG — مطور برمجيات ومهتم بالتقنية والبرمجة.">
-<title>Zakaria MG | Developer Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zakaria MG Academy</title>
 <style>
-:root{--bg:#080b09;--panel:#111713;--green:#39f28b;--white:#f4f7f5;--muted:#a3ada6;--line:rgba(255,255,255,.1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--white);line-height:1.8;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.container{width:min(1100px,92%);margin:auto}
-header.top{position:fixed;inset:0 0 auto;z-index:10;background:#080b09dc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav{height:70px;display:flex;align-items:center;justify-content:space-between}
-.brand{direction:ltr;color:var(--green);font:900 22px monospace;letter-spacing:1px}
-.navlinks{display:flex;gap:24px;font-size:14px;color:#d5ddd7}
-.navlinks a:hover{color:var(--green)}
-.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:5px 12px}
-.hero{min-height:690px;padding:120px 18px 75px;display:grid;place-items:center;text-align:center;position:relative;isolation:isolate;background:linear-gradient(180deg,#05080666,#050806df 75%,var(--bg)),url("assets/zakaria.jpg") center 38%/cover no-repeat}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 0%,#0008 85%)}
-.hero-inner{max-width:760px}
-.avatar{width:145px;height:145px;object-fit:cover;object-position:center 28%;border-radius:50%;border:3px solid var(--green);box-shadow:0 0 35px #39f28b55;margin-bottom:20px}
-.eyebrow{display:inline-block;border:1px solid #39f28b66;background:#07130bd9;color:#c9f9db;border-radius:30px;padding:4px 14px;font-size:12px;margin-bottom:15px}
-h1{font-size:clamp(35px,7vw,65px);line-height:1.3;font-weight:900;text-shadow:0 3px 18px #000}
-h1 span{display:block;color:var(--green);direction:ltr;font-family:monospace}
-.hero p{max-width:620px;margin:15px auto 25px;color:#e0e6e1;text-shadow:0 2px 12px #000}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:9px;border:1px solid var(--green);font-weight:800;transition:.2s}
-.primary{background:var(--green);color:#061109}.outline{background:#05080699;color:white;border-color:#ffffff80}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #39f28b25}
-section{padding:76px 0}
-.heading{text-align:center;margin-bottom:30px}
-.kicker{color:var(--green);font:700 12px monospace;letter-spacing:2px}
-.heading h2{font-size:clamp(26px,4vw,36px);font-weight:900}
-.heading h2 span{color:var(--green)}
-.heading p{color:var(--muted);font-size:14px}
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.panel{background:linear-gradient(145deg,#141c17,#0e130f);border:1px solid var(--line);border-radius:16px;padding:24px}
-.panel h3{color:var(--green);margin-bottom:8px}.panel p{color:var(--muted);font-size:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
-.stat b{display:block;color:var(--green);font-size:19px}.stat small{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#39f28b99;box-shadow:0 15px 35px #0005}
-.card img{width:100%;height:190px;object-fit:cover;display:block;background:#101713}
-.card-body{padding:20px;display:flex;flex-direction:column;flex:1}
-.tag{align-self:flex-start;color:var(--green);border:1px solid #39f28b55;border-radius:20px;padding:1px 10px;font-size:11px;margin-bottom:8px}
-.card h3{font-size:19px;margin-bottom:7px}.card p{font-size:13px;color:var(--muted);margin-bottom:14px;flex:1}
-.price{color:var(--green);font-size:13px;font-weight:800;margin-bottom:13px}.card .btn{font-size:13px;width:100%}
-.services{background:linear-gradient(135deg,#101a13,#101311);border:1px solid #39f28b55;border-radius:17px;padding:28px}
-.services h3{color:var(--green);font-size:22px}.services p{color:var(--muted);font-size:14px}
-.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
-.service{padding:11px 13px;border:1px solid var(--line);background:#ffffff08;border-radius:9px;font-size:13px}
-.service:before{content:"✓";color:var(--green);margin-left:8px}
-.contact{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:38px 18px}
-.contact h2{color:var(--green)}.contact p{color:var(--muted);margin:8px 0 20px}
-footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px}footer b{color:var(--green)}
-@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.hero{min-height:640px}}
-@media(max-width:560px){.menu{display:block}.navlinks{display:none;position:absolute;top:65px;right:4%;left:4%;padding:14px;background:#111713;border:1px solid var(--line);border-radius:10px;flex-direction:column;gap:9px}.navlinks.open{display:flex}.cards{grid-template-columns:1fr}.card img{height:210px}.service-grid{grid-template-columns:1fr}.hero{min-height:620px;background-position:center}.avatar{width:125px;height:125px}section{padding:60px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-/* Login and owner panel */
-.auth-screen{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 20%,#163522,#080b09 65%);display:grid;place-items:center;padding:20px}
-.auth-box{width:min(430px,100%);padding:30px;background:#111713;border:1px solid #39f28b66;border-radius:18px;text-align:center;box-shadow:0 20px 70px #0009}
-.auth-box h2{color:var(--green);margin:8px 0}.auth-box p{color:var(--muted);font-size:13px;margin-bottom:18px}
-.auth-box input,.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;padding:12px;margin:7px 0;background:#080d0a;color:white;border:1px solid #344238;border-radius:9px;font:inherit}
-.auth-box button,.admin-panel button{cursor:pointer}
-.auth-error{color:#ff8c8c!important;min-height:24px}
-#siteContent{display:none}
-.admin-launch{position:fixed;bottom:18px;left:18px;z-index:50;background:#39f28b;color:#061109;border:0;border-radius:50px;padding:10px 16px;font:800 12px Cairo;box-shadow:0 5px 25px #0008}
-.admin-panel{position:fixed;inset:0;z-index:900;background:#050806f2;overflow:auto;padding:24px}
-.admin-inner{max-width:850px;margin:25px auto;background:#111713;border:1px solid #39f28b66;border-radius:16px;padding:24px}
-.admin-inner h2,.admin-inner h3{color:var(--green);margin:10px 0}
-.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #ffffff20;border-radius:9px;margin:8px 0}
-.admin-row button,.admin-actions button{padding:8px 12px;border-radius:8px;border:1px solid #39f28b;background:#39f28b;color:#061109;font-weight:800}
-.admin-row .delete{background:transparent;color:#ff9b9b;border-color:#a44}
-.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.admin-note{color:#ffc978!important;font-size:12px;background:#33250d;padding:10px;border-radius:8px}
-.extra-course-media{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:10px}
-@media(max-width:560px){.admin-panel{padding:8px}.admin-inner{padding:15px}.admin-row{align-items:flex-start;flex-direction:column}}
-
-
-.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:800px;margin:auto}.social-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;transition:.2s}.social-card:hover{transform:translateY(-4px);border-color:var(--green)}.social-card img{width:64px;height:64px;object-fit:contain}.social-card span{font-weight:800;color:var(--text)}.social-card small{color:var(--muted)}.empty-courses{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.course-vip{display:flex;flex-direction:column;gap:8px;margin-top:12px}.course-vip input{width:100%;padding:11px;border-radius:8px;background:#080d0a;border:1px solid #344238;color:white}.vip-message{font-size:12px;color:#ffb4b4;min-height:18px}.admin-field-label{display:block;color:var(--muted);font-size:12px;margin-top:8px}.course-locked{filter:saturate(.7)}@media(max-width:560px){.social-grid{grid-template-columns:1fr}}
-
-</style>
-</head>
-<body>
-<div class="auth-screen" id="authScreen"><form class="auth-box" id="authForm"><div class="kicker">ZAKARIA MG • ACADEMY</div><h2>مرحباً بك</h2><p>اكتب اسم المستخدم للدخول إلى الموقع.</p><input id="visitorName" maxlength="40" autocomplete="nickname" placeholder="اسم المستخدم" required><button class="btn primary" type="submit" style="width:100%">دخول إلى الموقع</button><p class="auth-error" id="authError"></p></form></div>
-<div id="siteContent">
-<header class="top"><nav class="container">
-<a class="brand" href="#home">&lt;/ZAKARIA MG&gt;</a>
-<button class="menu" id="menu" aria-label="القائمة" aria-expanded="false">☰</button>
-<div class="navlinks" id="links"><a href="#about">من أنا</a><a href="#courses">الدورات</a><a href="#services">الخدمات</a><a href="#social">حساباتي</a><a href="#contact">تواصل</a></div>
-</nav></header>
-
-<header class="hero" id="home"><div class="hero-inner">
-<img class="avatar" src="assets/zakaria.jpg" alt="صورة Zakaria MG">
-<div class="eyebrow">DEVELOPER • TECHNOLOGY ENTHUSIAST</div>
-<h1>مرحباً، أنا <span>Zakaria MG</span></h1>
-<p>مطور برمجيات ومهتم بعالم التقنية والبرمجة. أحب تعلم التقنيات الجديدة وبناء المشاريع والأدوات الرقمية.</p>
-<div class="actions">
-<a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">كلمني على تلغرام</a>
-<a class="btn outline" href="https://t.me/Fsocaity" target="_blank" rel="noopener">قناتي على تلغرام</a>
-</div></div></header>
-
-<main>
-<section id="about"><div class="container">
-<div class="heading"><div class="kicker">ABOUT ME</div><h2>نبذة <span>عني</span></h2><p>تعرف أكثر على اهتماماتي ومجالات عملي.</p></div>
-<div class="about">
-<div class="panel"><h3>أهلاً بك 👋</h3><p>أنا Zakaria MG، مطور برمجيات ومهتم بالبرمجة والتقنية والأمن السيبراني الأخلاقي. أشارك موارد تعليمية وأعمل على تطوير بوتات وتطبيقات ومشاريع حسب الطلب.</p></div>
-<div class="stats"><div class="stat"><b>Python</b><small>برمجة وتطوير</small></div><div class="stat"><b>Termux</b><small>بيئة طرفية على Android</small></div><div class="stat"><b>Telegram</b><small>بوتات وأتمتة</small></div><div class="stat"><b>Web</b><small>مواقع وواجهات</small></div></div>
-</div></div></section>
-
-<section id="courses"><div class="container">
-<div class="heading"><div class="kicker">LEARN SOMETHING NEW</div><h2>ماذا تريد <span>أن تتعلم؟</span></h2><p>اختر دورة وابدأ التعلم خطوة بخطوة.</p></div>
-<div class="cards" id="courseCards"><div class="empty-courses">لا توجد دورات حالياً. سيتم نشر الدورات الجديدة هنا قريباً.</div></div>
-
-<section id="social"><div class="container">
-<div class="heading"><div class="kicker">FIND ME ONLINE</div><h2>حساباتي على <span>التواصل الاجتماعي</span></h2><p>اضغط على أي بطاقة للانتقال مباشرة إلى حسابي.</p></div>
-<div class="social-grid">
-<a class="social-card" href="https://www.facebook.com/D0R00R0.382999" target="_blank" rel="noopener"><img src="assets/facebook.svg" alt="Facebook"><span>Facebook</span><small>تابع حسابي</small></a>
-<a class="social-card" href="https://www.instagram.com/dev_zdka?jplx=MWplZmRiM3h4eGx1ag==" target="_blank" rel="noopener"><img src="assets/instagram.svg" alt="Instagram"><span>Instagram</span><small>شاهد منشوراتي</small></a>
-<a class="social-card" href="https://t.me/D0R00R0" target="_blank" rel="noopener"><img src="assets/telegram.svg" alt="Telegram"><span>Telegram</span><small>راسلني مباشرة</small></a>
-</div></div></section>
-<section id="services"><div class="container">
-<div class="heading"><div class="kicker">MY SERVICES</div><h2>خدمات <span>برمجية</span></h2><p>مشاريع تقنية مخصصة حسب الطلب.</p></div>
-<div class="services"><h3>سلام عليكم شبيبة ☕💤</h3><p>متوفر تطوير وبرمجة خدمات رقمية وتقنية بأسعار مناسبة.</p>
-<div class="service-grid"><div class="service">برمجة بوتات تلغرام حسب الطلب</div><div class="service">تطوير مواقع HTML</div><div class="service">تطوير تطبيقات وأدوات Android</div><div class="service">مشاريع Python وأتمتة المهام</div><div class="service">أدوات تعليمية للأمن السيبراني</div><div class="service">اختبار أمان مصرح به</div></div>
-<p>الأسعار حسب المشروع • الدفع: د.ج / USDT / نجوم تلغرام</p><div style="margin-top:18px"><a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">اطلب خدمتك عبر تلغرام ↗</a></div>
-</div></div></section>
-
-<section id="contact"><div class="container"><div class="contact"><div class="kicker">GET IN TOUCH</div><h2>لديك فكرة؟ لنعمل عليها 🚀</h2><p>للاستفسارات أو الدورات أو طلب مشروع برمجي، تواصل معي.</p><div class="actions"><a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">حساب تلغرام</a><a class="btn outline" href="https://t.me/Fsocaity404" target="_blank" rel="noopener">فريق المشرفين</a></div></div></div></section>
-</main>
-<footer>© 2026 <b>Zakaria MG</b> — جميع الحقوق محفوظة.</footer>
-<script>
-const menu=document.getElementById('menu'),links=document.getElementById('links');
-menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-</script>
-</div>
-<div id="adminPanel" class="admin-panel" style="display:none"><div class="admin-inner"><div class="admin-actions"><button id="closeAdmin">إغلاق اللوحة</button><button id="logoutSite" type="button">تسجيل الخروج</button></div><h2>لوحة تحكم Zakaria MG</h2><p class="admin-note">تنبيه: هذه نسخة HTML تجريبية؛ بيانات الدورات وأكواد VIP تُحفظ في هذا المتصفح فقط. لا تستخدم أكواداً مهمة قبل ربط الموقع بخادم وقاعدة بيانات لحماية الأكواد والملفات.</p><h3>إضافة دورة جديدة</h3><form id="addCourseForm"><input id="newCourseTitle" placeholder="اسم الدورة" required><input id="newCourseTag" placeholder="التصنيف، مثال Python أو Termux"><textarea id="newCourseDesc" rows="3" placeholder="وصف الدورة"></textarea><input id="newCoursePrice" placeholder="السعر أو عبارة مجاني"><label class="admin-field-label" for="newCourseAccess">نوع الدورة</label><select id="newCourseAccess"><option value="free">مجانية — متاحة للجميع</option><option value="paid">مدفوعة — تتطلب كود VIP</option></select><input id="newCourseVip" placeholder="كود VIP الخاص بهذه الدورة (للمدفوعة)"><label class="admin-field-label" for="newCourseImage">الصورة المصغرة للدورة</label><input id="newCourseImage" type="file" accept="image/*"><label class="admin-field-label" for="newCourseFile">ملف الدورة أو الفيديو</label><input id="newCourseFile" type="file" accept="video/*,.pdf,image/*"><button class="btn primary" type="submit">إضافة الدورة</button></form><h3>إدارة الدورات</h3><div id="manageCourses"></div></div></div>
-<script src="admin.js"></script>
-</body></html>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--g:#39ed8b;--bg:#080b09;--card:#111813;--muted:#9ba89e;--line:#29372e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7f4;font-family:Cairo,Arial;line-height:1.7}a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:35px 22px}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1100px)/2),22px);position:sticky;top:0;background:#080b09ed;z-index:4}.brand{font-weight:900;font-size:18px}.brand b,h1 em,h2 em{color:var(--g)}nav{display:flex;gap:20px;align-items:center;font-size:13px}button,.btn{border:0;border-radius:9px;padding:10px 17px;background:var(--g);color:#07120b;font:800 13px Cairo;cursor:pointer}.outline{background:transparent;color:var(--g);border:1px solid #39ed8b66}.hero{max-width:1100px;margin:auto;padding:85px 22px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:480px}.tag{color:var(--g);font:11px monospace;letter-spacing:2px}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.25;margin:18px 0}.hero p,.muted{color:var(--muted);font-size:14px}.terminal{direction:ltr;text-align:left;background:#101a13;border:1px solid #3b6548;border-radius:16px;padding:25px;font:14px monospace;box-shadow:0 20px 70px #000}.terminal strong{color:var(--g)}.terminal p{color:#d9e9dd}.intro,.social-card,.course,.adminbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.intro{display:flex;justify-content:space-between;align-items:center;gap:20px}.section-title{margin:0 0 8px;font-size:28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.social-card{display:flex;align-items:center;gap:12px;transition:.2s}.social-card:hover{border-color:var(--g);transform:translateY(-3px)}.socicon{width:45px;height:45px;border-radius:12px;display:grid;place-items:center;font:bold 26px Arial;background:#193322;color:var(--g)}.facebook .socicon{background:#172d4b;color:#76aaff}.instagram .socicon{background:#39203b;color:#ff8bd0}.telegram .socicon{background:#12384b;color:#59caff}.social-card small{display:block;color:var(--muted);font-size:11px}.social-card i{margin-right:auto;color:var(--g);font-style:normal}.course{padding:0;overflow:hidden}.course img{width:100%;height:160px;object-fit:cover;background:#15251a}.course-body{padding:17px}.course p{color:var(--muted);font-size:12px;min-height:40px}.pill{font-size:10px;color:var(--g);background:#193322;border-radius:20px;padding:3px 9px}.pill.vip{color:#f4d27b;background:#332a17}.empty{padding:42px;text-align:center;border:1px dashed #425548;border-radius:14px;color:var(--muted)}.empty b{display:block;color:var(--g);font-size:20px}footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:11px}.modal{position:fixed;inset:0;background:#000d;z-index:10;display:grid;place-items:center;padding:15px}.modal[hidden]{display:none}.box{position:relative;background:#111813;border:1px solid #45634d;border-radius:16px;padding:25px;width:min(800px,100%);max-height:92vh;overflow:auto}.box input,.box textarea,.box select{width:100%;padding:11px;margin:5px 0 12px;background:#080e0a;color:white;border:1px solid #394b3e;border-radius:8px;font:13px Cairo}.x{position:absolute;left:15px;top:10px;background:transparent;color:white;font-size:24px;padding:0 8px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:15px 0}.tabs button{background:transparent;color:#b5c1b8}.tabs button.active{color:var(--g);border-bottom:2px solid var(--g);border-radius:0}.pane{display:none}.pane.active{display:block}.lesson{display:grid;grid-template-columns:1fr 1.2fr auto;gap:8px;align-items:center;margin:8px 0}.row{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}.hint{font-size:11px;color:#c6d4c9;background:#17231a;padding:10px;border-radius:8px}.danger{background:#492323;color:#ffc1c1}.buy{display:block;text-align:center;margin-top:12px}.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#193322;padding:10px 18px;border-radius:9px;display:none;z-index:20}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:55px}.grid{grid-template-columns:1fr}.intro{display:block}nav a{display:none}.lesson{grid-template-columns:1fr}.top{padding:0 15px}}
+</style></head><body>
+<header class="top"><a class="brand" href="#"> &lt;/&gt; Zakaria <b>MG</b> <small>ACADEMY</small></a><nav><a href="#courses">الكورسات</a><a href="#social">حساباتي</a><button id="loginOpen" class="outline">دخول</button></nav></header>
+<section class="hero"><div><span class="tag">LEARN • BUILD • CREATE</span><h1>طوّر مهاراتك،<br><em>وابنِ مستقبلك.</em></h1><p>مرحباً بك في أكاديمية Zakaria MG. مساحة تعليمية للدورات والموارد البرمجية والتقنية.</p><a class="btn" href="#courses">اكتشف الكورسات ←</a></div><div class="terminal"><p>zakaria@academy:~$ welcome()</p><p>Loading learning paths...</p><p>➜ <strong>Python</strong> ready</p><p>➜ <strong>Termux</strong> ready</p><p>➜ <strong>Learn • Practice • Build</strong></p><p>_</p></div></section>
+<main class="wrap"><section class="intro"><div><span class="tag">ABOUT THE CREATOR</span><h2 class="section-title">أنا <em>Zakaria MG</em></h2><p class="muted">مطور برمجيات ومهتم بالبرمجة والتقنية. أشارك محتوى تعليمياً ومشاريع تساعدك على التعلم.</p></div><b style="color:var(--g)">@D0R00R0</b></section>
+<section id="courses" style="padding:55px 0"><span class="tag">LEARNING LIBRARY</span><h2 class="section-title">مكتبة <em>الكورسات</em></h2><p class="muted">الدورات التي يضيفها المسؤول تظهر هنا.</p><div id="coursesGrid" class="grid"></div><div id="empty" class="empty"><b>المكتبة بانتظار أول دورة</b>لا توجد كورسات حالياً. سيضيف المسؤول دوراته من لوحة الإدارة.</div></section>
+<section id="social" style="padding:35px 0"><span class="tag">FIND ME ONLINE</span><h2 class="section-title">حساباتي على <em>السوشيال ميديا</em></h2><p class="muted">اضغط على البطاقة للانتقال مباشرة إلى حسابي.</p><div class="grid">
+<a class="social-card facebook" href="https://www.facebook.com/D0R00R0.382999" target="_blank" rel="noopener"><span class="socicon">f</span><span><b>Facebook</b><small>تابع حسابي على فيسبوك</small></span><i>↗</i></a>
+<a class="social-card instagram" href="https://www.instagram.com/dev_zdka?jplx=MWplZmRiM3h4eGx1ag==" target="_blank" rel="noopener"><span class="socicon">◎</span><span><b>Instagram</b><small>شاهد منشوراتي</small></span><i>↗</i></a>
+<a class="social-card telegram" href="https://t.me/D0R00R0" target="_blank" rel="noopener"><span class="socicon">➤</span><span><b>Telegram</b><small>راسلني على تلغرام</small></span><i>↗</i></a>
+</div></section></main><footer>© <span id="year"></span> Zakaria MG Academy • صُنع بشغف بالبرمجة</footer>
+<div class="modal" id="login" hidden><form class="box" id="loginForm" style="max-width:420px"><button type="button" class="x" data-close="login">×</button><span class="tag">WELCOME</span><h2>تسجيل الدخول</h2><p class="muted">اكتب اسم المستخدم فقط.</p><input id="username" placeholder="اسم المستخدم" maxlength="40" required><button class="btn" style="width:100%">دخول</button><p id="loginMsg" class="muted"></p></form></div>
+<div class="modal" id="admin" hidden><div class="box"><button class="x" data-close="admin">×</button><span class="tag">OWNER CONTROL CENTER</span><h2>لوحة إدارة Zakaria MG</h2><div class="tabs"><button class="active" data-pane="manage">إدارة الدورات</button><button data-pane="add">إضافة دورة</button><button data-pane="codes">أكواد VIP</button></div>
+<div class="pane active" id="manage"><h3>الدورات المنشورة</h3><div id="adminCourses"></div></div>
+<div class="pane" id="add"><h3>إضافة دورة جديدة</h3><form id="courseForm"><label>اسم الدورة<input id="title" required></label><label>وصف الدورة<textarea id="description" rows="3"></textarea></label><label>التصنيف<input id="category" placeholder="Python / Termux"></label><label>السعر<input id="price" placeholder="مجاني أو 1500 دج"></label><label>نوع الدورة<select id="type"><option value="free">مجانية</option><option value="vip">مدفوعة — كود VIP</option></select></label><label>الصورة المصغرة<input id="cover" type="file" accept="image/*"></label><h4>دروس الدورة</h4><div id="lessons"></div><button type="button" class="outline" id="addLesson">＋ إضافة درس</button><label>أكواد VIP الخاصة بهذه الدورة<textarea id="vipcodes" rows="3" placeholder="كل كود في سطر أو افصل بفاصلة"></textarea></label><button class="btn" style="width:100%">حفظ ونشر الدورة</button></form><p class="hint">لا يوجد حد حجم محدد في الكود، لكن السعة الفعلية تعتمد على مساحة جهازك والمتصفح، وليست غير محدودة.</p></div>
+<div class="pane" id="codes"><h3>أكواد VIP المضافة مسبقاً</h3><div id="codeList"></div></div>
+<p class="hint">نسخة محلية: الدورات والملفات تحفظ على هذا المتصفح فقط. دخول الإدارة بالاسم وحده ليس حماية حقيقية، وأكواد VIP المحلية يمكن استخراجها أو تجاوزها تقنياً.</p><button id="logout" class="outline">تسجيل خروج الإدارة</button></div></div>
+<div class="modal" id="viewer" hidden><div class="box"><button class="x" data-close="viewer">×</button><div id="viewerBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="app.js"></script></body></html>
