@@ -65,9 +65,32 @@ footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var
 @media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.hero{min-height:640px}}
 @media(max-width:560px){.menu{display:block}.navlinks{display:none;position:absolute;top:65px;right:4%;left:4%;padding:14px;background:#111713;border:1px solid var(--line);border-radius:10px;flex-direction:column;gap:9px}.navlinks.open{display:flex}.cards{grid-template-columns:1fr}.card img{height:210px}.service-grid{grid-template-columns:1fr}.hero{min-height:620px;background-position:center}.avatar{width:125px;height:125px}section{padding:60px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Login and owner panel */
+.auth-screen{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 20%,#163522,#080b09 65%);display:grid;place-items:center;padding:20px}
+.auth-box{width:min(430px,100%);padding:30px;background:#111713;border:1px solid #39f28b66;border-radius:18px;text-align:center;box-shadow:0 20px 70px #0009}
+.auth-box h2{color:var(--green);margin:8px 0}.auth-box p{color:var(--muted);font-size:13px;margin-bottom:18px}
+.auth-box input,.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;padding:12px;margin:7px 0;background:#080d0a;color:white;border:1px solid #344238;border-radius:9px;font:inherit}
+.auth-box button,.admin-panel button{cursor:pointer}
+.auth-error{color:#ff8c8c!important;min-height:24px}
+#siteContent{display:none}
+.admin-launch{position:fixed;bottom:18px;left:18px;z-index:50;background:#39f28b;color:#061109;border:0;border-radius:50px;padding:10px 16px;font:800 12px Cairo;box-shadow:0 5px 25px #0008}
+.admin-panel{position:fixed;inset:0;z-index:900;background:#050806f2;overflow:auto;padding:24px}
+.admin-inner{max-width:850px;margin:25px auto;background:#111713;border:1px solid #39f28b66;border-radius:16px;padding:24px}
+.admin-inner h2,.admin-inner h3{color:var(--green);margin:10px 0}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #ffffff20;border-radius:9px;margin:8px 0}
+.admin-row button,.admin-actions button{padding:8px 12px;border-radius:8px;border:1px solid #39f28b;background:#39f28b;color:#061109;font-weight:800}
+.admin-row .delete{background:transparent;color:#ff9b9b;border-color:#a44}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.admin-note{color:#ffc978!important;font-size:12px;background:#33250d;padding:10px;border-radius:8px}
+.extra-course-media{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+@media(max-width:560px){.admin-panel{padding:8px}.admin-inner{padding:15px}.admin-row{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
+<div class="auth-screen" id="authScreen"><form class="auth-box" id="authForm"><div class="kicker">ZAKARIA MG • ACADEMY</div><h2>مرحباً بك</h2><p>اكتب اسم المستخدم للدخول إلى الموقع.</p><input id="visitorName" maxlength="40" autocomplete="nickname" placeholder="اسم المستخدم" required><button class="btn primary" type="submit" style="width:100%">دخول إلى الموقع</button><p class="auth-error" id="authError"></p></form></div>
+<div id="siteContent">
 <header class="top"><nav class="container">
 <a class="brand" href="#home">&lt;/ZAKARIA MG&gt;</a>
 <button class="menu" id="menu" aria-label="القائمة" aria-expanded="false">☰</button>
@@ -115,4 +138,7 @@ const menu=document.getElementById('menu'),links=document.getElementById('links'
 menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 </script>
+</div>
+<div id="adminPanel" class="admin-panel" style="display:none"><div class="admin-inner"><div class="admin-actions"><button id="closeAdmin">إغلاق اللوحة</button><button id="logoutSite" type="button">تسجيل الخروج</button></div><h2>لوحة تحكم Zakaria MG</h2><p class="admin-note">تنبيه: هذا إصدار HTML فقط. صلاحية /@D0R00R0 ليست حماية حقيقية، وإضافات الدورات تُحفظ في متصفح هذا الجهاز فقط ولا تظهر للزوار الآخرين. للحماية والنشر العام نحتاج خادماً وقاعدة بيانات.</p><h3>إضافة دورة جديدة</h3><form id="addCourseForm"><input id="newCourseTitle" placeholder="اسم الدورة" required><input id="newCourseTag" placeholder="التصنيف، مثال Python أو Termux"><textarea id="newCourseDesc" rows="3" placeholder="وصف الدورة"></textarea><input id="newCoursePrice" placeholder="السعر أو مجاني"><input id="newCourseImage" type="file" accept="image/*"><input id="newCourseFile" type="file" accept="video/*,.pdf,image/*"><button class="btn primary" type="submit">إضافة الدورة</button></form><h3>إدارة الدورات</h3><div id="manageCourses"></div></div></div>
+<script src="admin.js"></script>
 </body></html>
