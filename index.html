@@ -45,7 +45,25 @@
     .contact-box{background:linear-gradient(120deg,rgba(0,230,160,.1),rgba(66,200,255,.05));border:1px solid rgba(0,230,160,.22);border-radius:22px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .contact-box p{color:var(--muted);margin:5px 0 0}
     .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-    .socials a{border:1px solid var(--line);background:#101922;padding:8px 14px;border-radius:10px;color:#d5e0e4;font-size:14px}
+    .socials{display:flex;gap:13px;flex-wrap:wrap;margin-top:26px}
+    .social-link{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#101922;padding:10px 16px;border-radius:14px;color:#d5e0e4;font-size:14px;transition:.2s}
+    .social-link:hover{transform:translateY(-3px);border-color:rgba(0,230,160,.5)}
+    .social-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;color:white}
+    .fb{background:#1877f2}.ig{background:linear-gradient(135deg,#7b2ff7,#f107a3,#ff9a44)}.tg{background:#229ed9}
+    .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .course-card{overflow:hidden;background:linear-gradient(150deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px}
+    .course-card img{display:block;width:100%;height:175px;object-fit:cover;background:#0b1218}
+    .course-body{padding:18px}.course-body h3{margin:5px 0 7px}.course-body p{color:var(--muted);font-size:14px;min-height:48px}
+    .course-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;color:var(--muted);font-size:12px}
+    .pill{padding:3px 10px;border-radius:30px;background:#12251f;color:var(--green);border:1px solid rgba(0,230,160,.2)}.pill.paid{background:#251d12;color:#ffc66d;border-color:#5a4525}
+    .course-actions{display:flex;gap:8px;flex-wrap:wrap}.course-actions .btn{font-size:13px;padding:8px 12px;cursor:pointer}
+    .manage-box{margin-top:28px;padding:22px;border:1px dashed rgba(0,230,160,.35);border-radius:18px;background:#0d151c}
+    .manage-box[hidden]{display:none}.manage-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .manage-box input,.manage-box textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#080f15;color:white;font:inherit}
+    .manage-box textarea{min-height:85px;resize:vertical}.manage-box label{display:block;color:#bdcbd1;font-size:13px;margin-bottom:5px}.manage-box .wide{grid-column:1/-1}
+    .notice{color:#ffc66d;font-size:12px;margin-top:12px}
+    .empty-courses{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;grid-column:1/-1}
+    @media(max-width:760px){.courses-grid{grid-template-columns:1fr}.manage-grid{grid-template-columns:1fr}.manage-box .wide{grid-column:auto}}
     footer{border-top:1px solid var(--line);padding:24px 0;color:#82939c;font-size:13px;text-align:center}
     .ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
     @media(max-width:760px){.links{display:none;position:absolute;top:72px;right:4%;left:4%;padding:18px;background:#101922;border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:12px}.links.open{display:flex}.menu{display:block}.hero{min-height:560px}.hero-content{padding:70px 0}.about-grid{grid-template-columns:1fr}.profile-frame{max-width:300px}.cards{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}section{padding:62px 0}}
@@ -57,7 +75,7 @@
     <nav>
       <a class="brand" href="#home">ZAKARIA<span> MG</span></a>
       <div class="links" id="navLinks">
-        <a href="#home">الرئيسية</a><a href="#about">من أنا</a><a href="#services">خدماتي</a><a href="#skills">مهاراتي</a><a href="#contact">تواصل معي</a>
+        <a href="#home">الرئيسية</a><a href="#about">من أنا</a><a href="#services">خدماتي</a><a href="#courses">الدورات</a><a href="#skills">مهاراتي</a><a href="#contact">تواصل معي</a>
       </div>
       <button class="menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
     </nav>
@@ -108,6 +126,32 @@
     </div>
   </section>
 
+
+  <section id="courses">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">LEARN WITH ME</span><h2>الدورات التعليمية</h2><p class="sub">دورات مجانية ومدفوعة في البرمجة والتقنية. أضف دوراتك وصورها من لوحة الإدارة.</p></div>
+      <div class="courses-grid" id="coursesGrid"><div class="empty-courses">لا توجد دورات مضافة حالياً. سيتم عرض الدورات هنا عند إضافتها.</div></div>
+      <div style="margin-top:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="manageToggle" type="button">⚙ إدارة الدورات</button>
+        <a class="btn primary" href="https://t.me/Fsocaity404" target="_blank" rel="noopener">شراء كود VIP من فريق المشرفين ↗</a>
+      </div>
+      <div class="manage-box" id="manageBox" hidden>
+        <h3 style="margin-top:0">لوحة إضافة دورة</h3>
+        <div class="manage-grid">
+          <div><label for="adminPin">رمز إدارة الموقع</label><input id="adminPin" type="password" placeholder="أدخل رمز الإدارة"></div>
+          <div><label for="courseTitle">اسم الدورة</label><input id="courseTitle" placeholder="مثال: تعلم Python"></div>
+          <div class="wide"><label for="courseDesc">وصف الدورة</label><textarea id="courseDesc" placeholder="اكتب نبذة قصيرة عن الدورة"></textarea></div>
+          <div><label for="courseImage">صورة مصغرة للدورة</label><input id="courseImage" type="file" accept="image/*"></div>
+          <div><label for="courseContent">رابط محتوى الدورة (فيديو أو صفحة)</label><input id="courseContent" type="url" placeholder="https://..."></div>
+          <div><label><input id="coursePaid" type="checkbox" style="width:auto"> دورة مدفوعة</label><small style="color:var(--muted)">عند التفعيل سيُطلب كود VIP قبل فتح المحتوى.</small></div>
+          <div><label for="courseVip">كود VIP لهذه الدورة</label><input id="courseVip" placeholder="ضع كود الدخول الذي ستبيعه"></div>
+          <div class="wide"><button class="btn primary" id="saveCourse" type="button">＋ إضافة الدورة</button></div>
+        </div>
+        <p class="notice">تنبيه مهم: هذا الموقع يعمل دون قاعدة بيانات؛ الدورات والصور تُحفظ في متصفحك فقط. لوحة الإدارة ورموز VIP هنا حماية شكلية وليست آمنة ضد الفحص أو النسخ. لا تضع محتوى مدفوعاً حساساً أو كوداً حقيقياً قبل ربط الموقع بخادم وقاعدة بيانات ونظام دفع.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="skills">
     <div class="wrap">
       <div class="section-head"><span class="kicker">TOOLS & TECHNOLOGIES</span><h2>مجالات واهتمامات تقنية</h2><p class="sub">يمكن تحديث هذه القائمة حسب التقنيات التي تستخدمها فعلياً.</p></div>
@@ -119,14 +163,12 @@
     <div class="wrap">
       <div class="contact-box">
         <div><span class="kicker">LET'S TALK</span><h2>لديك مشروع؟ لنتحدث.</h2><p>راسلني على Telegram لمناقشة الخدمات والتفاصيل والأسعار.</p></div>
-        <a class="btn primary" href="https://t.me/YourTelegramUsername" target="_blank" rel="noopener">راسلني على Telegram ↗</a>
+        <a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">راسلني على Telegram ↗</a>
       </div>
-      <div class="socials">
-        <!-- استبدل الروابط التالية بروابط حساباتك الحقيقية -->
-        <a href="https://t.me/YourTelegramUsername" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://github.com/YourGitHubUsername" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.instagram.com/YourInstagramUsername/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/YourFacebookUsername" target="_blank" rel="noopener">Facebook</a>
+      <div class="socials" aria-label="حسابات التواصل الاجتماعي">
+        <a class="social-link" href="https://www.facebook.com/D0R00R0.382999" target="_blank" rel="noopener" aria-label="افتح حسابي على Facebook"><span class="social-icon fb">f</span><span>Facebook</span></a>
+        <a class="social-link" href="https://www.instagram.com/dev_zdka?jplx=MWplZmRiM3h4eGx1ag==" target="_blank" rel="noopener" aria-label="افتح حسابي على Instagram"><span class="social-icon ig">◎</span><span>Instagram</span></a>
+        <a class="social-link" href="https://t.me/D0R00R0" target="_blank" rel="noopener" aria-label="راسلني على Telegram"><span class="social-icon tg">➤</span><span>Telegram</span></a>
       </div>
     </div>
   </section>
@@ -138,6 +180,44 @@
   menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  // واجهة دورات محلية دون قاعدة بيانات. غيّر رمز الإدارة قبل النشر.
+  const ADMIN_PIN = 'CHANGE-ADMIN-PIN';
+  const COURSES_KEY = 'zakaria_mg_courses_v1';
+  const coursesGrid = document.getElementById('coursesGrid');
+  const manageBox = document.getElementById('manageBox');
+  document.getElementById('manageToggle').addEventListener('click',()=>{manageBox.hidden=!manageBox.hidden;});
+  function getCourses(){try{return JSON.parse(localStorage.getItem(COURSES_KEY)||'[]')}catch(e){return []}}
+  function renderCourses(){
+    const courses=getCourses();
+    if(!courses.length){coursesGrid.innerHTML='<div class="empty-courses">لا توجد دورات مضافة حالياً. استخدم لوحة إدارة الدورات لإضافة أول دورة.</div>';return;}
+    coursesGrid.innerHTML=courses.map((c,i)=>`<article class="course-card"><img src="${c.image}" alt="صورة ${escapeHtml(c.title)}"><div class="course-body"><div class="course-meta"><span class="pill ${c.paid?'paid':''}">${c.paid?'مدفوعة • VIP':'مجانية'}</span><span>دورة تعليمية</span></div><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.desc)}</p><div class="course-actions"><button class="btn primary" type="button" data-open="${i}">فتح الدورة</button><button class="btn" type="button" data-delete="${i}">حذف</button></div></div></article>`).join('');
+  }
+  function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+  document.getElementById('saveCourse').addEventListener('click',async()=>{
+    if(document.getElementById('adminPin').value!==ADMIN_PIN){alert('رمز الإدارة غير صحيح.');return;}
+    const title=document.getElementById('courseTitle').value.trim();
+    const desc=document.getElementById('courseDesc').value.trim();
+    const content=document.getElementById('courseContent').value.trim();
+    const paid=document.getElementById('coursePaid').checked;
+    const vip=document.getElementById('courseVip').value.trim();
+    const file=document.getElementById('courseImage').files[0];
+    if(!title||!content||!file){alert('أدخل اسم الدورة ورابط المحتوى واختر صورة.');return;}
+    if(paid&&!vip){alert('أدخل كود VIP للدورة المدفوعة.');return;}
+    if(!file.type.startsWith('image/')){alert('اختر ملف صورة صالحاً.');return;}
+    if(file.size>1200000){alert('حجم الصورة كبير. اختر صورة أقل من 1.2MB.');return;}
+    const image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+    const courses=getCourses();courses.push({title,desc,content,paid,vip,image});
+    try{localStorage.setItem(COURSES_KEY,JSON.stringify(courses));}catch(e){alert('مساحة التخزين في المتصفح غير كافية. صغّر الصور أو احذف بعض الدورات.');return;}
+    ['courseTitle','courseDesc','courseContent','courseVip','courseImage'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('coursePaid').checked=false;renderCourses();alert('تمت إضافة الدورة في هذا المتصفح.');
+  });
+  coursesGrid.addEventListener('click',e=>{
+    const open=e.target.closest('[data-open]');const del=e.target.closest('[data-delete]');
+    if(open){const c=getCourses()[Number(open.dataset.open)];if(!c)return;if(c.paid){const code=prompt('هذه دورة مدفوعة. أدخل كود VIP الذي حصلت عليه من فريق المشرفين على Telegram:');if(code!==c.vip){alert('كود VIP غير صحيح. للحصول على كود تواصل مع فريق المشرفين.');return;}}window.open(c.content,'_blank','noopener');}
+    if(del){const pin=prompt('أدخل رمز الإدارة لحذف الدورة:');if(pin!==ADMIN_PIN){alert('رمز الإدارة غير صحيح.');return;}const courses=getCourses();courses.splice(Number(del.dataset.delete),1);localStorage.setItem(COURSES_KEY,JSON.stringify(courses));renderCourses();}
+  });
+  renderCourses();
 </script>
 </body>
 </html>
