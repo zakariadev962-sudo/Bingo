@@ -1,57 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d0d">
-<title>Academy Programmers</title>
-<style>
-:root{--bg:#080d0d;--panel:#101918;--panel2:#14211d;--green:#00e887;--white:#f5f8f6;--muted:#a9b8b0;--line:#214b3b;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 5%,#073b2a 0,transparent 33%),radial-gradient(ellipse at 5% 65%,#09251e 0,transparent 30%),var(--bg);color:var(--white);font-family:system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:#080d0def;backdrop-filter:blur(14px);border-bottom:1px solid #17382d}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;line-height:1.1}.brand b{font-size:34px;color:var(--green)}.brand em{color:var(--green);font-style:normal}.links{display:flex;gap:20px;font-size:14px;color:#d6e2dc}.links a:hover{color:var(--green)}.btn{border:1px solid var(--green);border-radius:30px;padding:9px 16px;background:transparent;color:var(--green);cursor:pointer}.btn.primary{background:var(--green);color:#03130c;border:0;font-weight:900;padding:11px 20px}.btn.danger{border-color:#a84848;color:#ff8a8a}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:58px 0 42px;min-height:420px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 13px;color:var(--green);font-size:13px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.2;margin:15px 0}.green{color:var(--green)}.muted{color:var(--muted)}.hero p{max-width:620px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.visual{height:315px;border:1px solid #176244;border-radius:27px;background:linear-gradient(145deg,#0b271d,#10191b 60%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 20px 70px #00e88718}.visual:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#00e88738;filter:blur(75px)}.code{z-index:1;font-size:100px;font-weight:900;color:var(--green);text-shadow:0 0 35px #00e88766}.visual small{position:absolute;bottom:20px;letter-spacing:5px;color:#d4e7de}.section{padding:34px 0}.section-head{text-align:center;margin-bottom:22px}.section-head h2{font-size:29px;margin:0}.section-head p{color:var(--muted);margin:4px 0}.about{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:center;background:linear-gradient(120deg,#111b1a,#0c1314);border:1px solid var(--line);border-radius:23px;padding:22px}.portrait{width:100%;height:285px;object-fit:cover;object-position:center 25%;border-radius:17px;background:#15231d}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid #203b32;border-radius:17px;padding:17px;min-width:0}.card:hover{border-color:var(--green)}.card img{width:100%;height:155px;object-fit:cover;border-radius:12px;background:#17211f}.card h3{margin:9px 0 3px}.card p{color:var(--muted);font-size:14px}.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:#063c2a;color:var(--green)}.pill.vip{background:#3a300d;color:#ffdb66}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:25px;border:1px dashed #345447;border-radius:15px}.course-detail{display:none}.course-detail.active{display:block}.lesson{padding:14px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#0d1714}.lesson video{width:100%;max-height:440px;margin-top:10px;border-radius:10px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.stat{padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#0c1712}.stat b{color:var(--green)}footer{border-top:1px solid #18382d;padding:25px;text-align:center;color:var(--muted);margin-top:30px}.modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;place-items:center;padding:16px}.modal.show{display:grid}.modalbox{width:min(480px,100%);background:#101918;border:1px solid #1d7650;border-radius:20px;padding:24px;max-height:90vh;overflow:auto}.field{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #345447;background:#07100e;color:white;margin:5px 0 13px;outline:none}.field:focus{border-color:var(--green)}.modalbox .btn.primary{width:100%}.admin{display:none;position:fixed;inset:0;z-index:15;background:#080d0df7;overflow:auto;padding:20px}.admin.show{display:block}.admininner{max-width:1050px;margin:auto}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.admincols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admincard{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:15px;margin:12px 0}.admincard h3{color:var(--green);margin:0 0 10px}.admincard input,.admincard textarea,.admincard select{width:100%;padding:9px;margin:5px 0 10px;background:#07100e;border:1px solid #345447;color:white;border-radius:8px}.admincard textarea{min-height:75px}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #254337}.tiny{font-size:12px;color:var(--muted)}.hidden{display:none!important}.socialicon{width:43px;height:43px;border-radius:12px;background:#063d2a;color:var(--green);display:grid;place-items:center;font-size:22px;margin-bottom:8px}.notice{padding:12px 15px;border:1px solid #7a6121;border-radius:12px;color:#ffe18a;background:#29220d;margin:12px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14211d;border:1px solid var(--green);padding:10px 16px;border-radius:12px;z-index:50;display:none;max-width:90%;text-align:center}
-@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:35px}.visual{height:210px}.about{grid-template-columns:1fr}.portrait{height:300px;max-width:300px;margin:auto}.grid{grid-template-columns:1fr 1fr}.admincols{grid-template-columns:1fr}}@media(max-width:460px){.grid{grid-template-columns:1fr}.nav{min-height:65px}.brand{font-size:16px}}
-</style></head><body>
-<header><div class="wrap nav"><a class="brand" href="#home"><b>&lt;/&gt;</b><span>Academy<br><em>Programmers</em></span></a><nav class="links"><a href="#home">الرئيسية</a><a href="#about">من أنا</a><a href="#courses">الكورسات</a><a href="#branches">الأقسام</a><a href="#social">حساباتي</a></nav><button class="btn" id="accountBtn">تسجيل الدخول</button></div></header>
-<main class="wrap"><section class="hero" id="home"><div><span class="tag">تعلم اليوم • ابنِ مستقبلك غداً</span><h1>Academy <span class="green">Programmers</span></h1><h2>أكاديمية تعليم البرمجة والتقنية</h2><p>منصة للتعلم والتطوير في مجالات البرمجة والتقنية، بمحتوى واضح ومسارات تساعدك على بناء مهاراتك خطوة بخطوة.</p><div class="actions"><a class="btn primary" href="#courses">استكشف الكورسات</a><a class="btn" href="#about">تعرف عليّ</a></div><div class="stats"><div class="stat">هذا الجهاز: <b id="userCount">0</b> مستخدم</div><div class="stat">الكورسات: <b id="courseCount">0</b></div></div></div><div class="visual"><div class="code">&lt;/&gt;</div><small>LEARN • CODE • GROW</small></div></section>
-<section class="section" id="about"><div class="section-head"><h2>لمحة <span class="green">عني</span></h2><p>مطور هذه المنصة</p></div><div class="about"><img class="portrait" src="" id="portrait" alt="صورة Zakaria mg"><div><span class="tag">مطور الأكاديمية</span><h3>أنا المطور <span class="green">Zakaria mg</span></h3><p class="muted">مطور برمجيات ومتعلق بمجال البرمجة والتقنية. أعمل على بناء هذه المنصة لتجميع الدروس والكورسات والموارد التقنية في مكان واحد، وتسهيل رحلة التعلم والتطوير.</p></div></div></section>
-<section class="section" id="courses"><div class="section-head"><h2>الكورسات <span class="green">التقنية</span></h2><p>اختر المجال وابدأ التعلم</p></div><div class="grid" id="courseGrid"></div></section>
-<section class="section course-detail" id="courseDetail"><button class="btn" id="backCourses">العودة للكورسات</button><div id="courseContent"></div></section>
-<section class="section" id="branches"><div class="section-head"><h2>أقسام <span class="green">الأكاديمية</span></h2><p>المجالات والفروع المتاحة</p></div><div class="grid" id="branchGrid"></div></section>
-<section class="section" id="social"><div class="section-head"><h2>حساباتي على <span class="green">التواصل</span></h2></div><div class="grid"><a class="card" href="https://www.facebook.com/D0R00R0.382999" target="_blank" rel="noopener"><div class="socialicon">f</div><b>Facebook</b><p>تابع حسابي على فايسبوك</p></a><a class="card" href="https://www.instagram.com/dev_zdka?jplx=MWplZmRiM3h4eGx1ag==" target="_blank" rel="noopener"><div class="socialicon">◎</div><b>Instagram</b><p>تابعني على إنستغرام</p></a><a class="card" href="https://t.me/D0R00R0" target="_blank" rel="noopener"><div class="socialicon">➤</div><b>Telegram</b><p>تواصل معي عبر تلغرام</p></a></div></section>
-<section class="section"><div class="card"><h3>الحصول على كود VIP</h3><p>لشراء كود الوصول إلى الكورسات المدفوعة، تواصل مع فريق المشرفين.</p><a class="btn primary" href="https://t.me/Fsocaity404" target="_blank" rel="noopener">فريق المشرفين على Telegram</a></div></section></main>
-<footer>صُنع بواسطة <b class="green">Zakaria mg</b> · Academy Programmers</footer>
-<div class="modal" id="loginModal"><div class="modalbox"><h2>مرحباً بك في <span class="green">Academy Programmers</span></h2><p class="muted">اكتب اسمك لإنشاء حساب محلي والحصول على رقم مستخدم.</p><form id="loginForm"><label>اسم المستخدم</label><input class="field" id="displayName" maxlength="40" required placeholder="اسمك"><label>رمز الإدارة (اتركه فارغاً إن كنت مستخدماً)</label><input class="field" id="adminCode" placeholder="رمز الإدارة"><button class="btn primary">متابعة</button></form><p class="tiny">هذه نسخة محلية: الحساب محفوظ على هذا المتصفح فقط.</p></div></div>
-<div class="modal" id="vipModal"><div class="modalbox"><h2>فتح كورس VIP</h2><p class="muted">أدخل الرمز الذي حصلت عليه من فريق المشرفين.</p><input class="field" id="vipInput" placeholder="رمز VIP"><button class="btn primary" id="redeemVip">التحقق من الرمز</button><button class="btn" style="margin-top:8px;width:100%" id="cancelVip">إلغاء</button></div></div>
-<div class="admin" id="adminPanel"><div class="admininner"><div class="adminhead"><div><span class="tag">إدارة المنصة</span><h2>لوحة تحكم Academy Programmers</h2><p class="tiny" id="adminInfo"></p></div><button class="btn" id="closeAdmin">إغلاق</button></div><div class="notice">تنبيه: هذه لوحة إدارة محلية للتجربة. لا تستخدمها لحماية محتوى مدفوع حقيقي؛ يمكن تجاوزها تقنياً لأن الموقع بلا خادم.</div>
-<div class="admincols"><div class="admincard"><h3>إنشاء / تعديل كورس</h3><input id="courseId" type="hidden"><label>اسم الكورس</label><input id="aTitle" placeholder="مثال: Python للمبتدئين"><label>المجال</label><input id="aCategory" placeholder="برمجة / أمن سيبراني"><label>نوع الكورس</label><select id="aAccess"><option value="free">مجاني</option><option value="vip">مدفوع - VIP</option></select><label>السعر</label><input id="aPrice" placeholder="مثال: 2000 دج"><label>وصف الكورس</label><textarea id="aDescription"></textarea><label>صورة مصغرة</label><input id="aImage" type="file" accept="image/*"><label><input id="aPublished" type="checkbox" checked style="width:auto"> نشر الكورس</label><button class="btn primary" id="saveCourse">حفظ الكورس</button><div id="adminCourseList"></div></div>
-<div class="admincard"><h3>إدارة الأقسام والفروع</h3><input id="branchId" type="hidden"><input id="bTitle" placeholder="اسم القسم"><textarea id="bDescription" placeholder="وصف القسم"></textarea><button class="btn primary" id="saveBranch">إضافة / حفظ القسم</button><div id="adminBranchList"></div></div>
-<div class="admincard"><h3>إضافة درس إلى كورس</h3><select id="lessonCourse"></select><input id="lessonTitle" placeholder="عنوان الدرس"><textarea id="lessonBody" placeholder="محتوى الدرس"></textarea><input id="lessonVideo" placeholder="رابط فيديو (اختياري)"><input id="lessonOrder" type="number" value="1" min="1"><button class="btn primary" id="saveLesson">إضافة الدرس</button><div id="adminLessonList"></div></div>
-<div class="admincard"><h3>إنشاء أكواد VIP</h3><select id="vipCourse"></select><input id="vipCode" placeholder="رمز VIP"><input id="vipUses" type="number" min="1" value="1" placeholder="عدد الاستخدامات"><button class="btn primary" id="createVip">إنشاء كود</button><div id="vipResult" class="tiny"></div></div>
-<div class="admincard"><h3>إدارة الصور</h3><label>صورتك الشخصية</label><input type="file" id="aboutImage" accept="image/*"><button class="btn" id="uploadAbout">تحديث صورة التعريف</button><p class="tiny">يمكنك تغيير صورة التعريف وصور الكورسات من هنا.</p></div>
-<div class="admincard"><h3>المستخدمون على هذا المتصفح</h3><p id="adminStats" class="muted">—</p><div id="userList"></div><button class="btn danger" id="exportData">تصدير نسخة احتياطية JSON</button></div></div></div></div><div class="toast" id="toast"></div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d12">
+  <meta name="description" content="Zakaria MG — مبرمج ومطور ويب وتطبيقات وبوتات، ومهتم بالأمن السيبراني.">
+  <title>Zakaria MG | Developer & Cybersecurity</title>
+  <style>
+    :root{--bg:#080d12;--panel:#101922;--panel2:#0c141c;--text:#edf5f7;--muted:#9aabb4;--green:#00e6a0;--cyan:#42c8ff;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,13,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:.4px;font-size:21px;direction:ltr}.brand span{color:var(--green)}
+    .links{display:flex;gap:25px;color:#c4d0d5;font-size:14px}.links a:hover{color:var(--green)}
+    .menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:20px}
+    .hero{position:relative;min-height:610px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+    .hero-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;opacity:.25}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(35%)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,18,.82),rgba(8,13,18,.93) 48%,#080d12)}
+    .hero-content{position:relative;z-index:1;padding:85px 0;max-width:760px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(0,230,160,.3);background:rgba(0,230,160,.07);color:var(--green);border-radius:30px;padding:5px 14px;font-size:13px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.15;margin:22px 0 14px;direction:ltr;text-align:right}
+    h1 span{color:var(--green)}
+    .hero p{color:#c2cdd2;font-size:18px;max-width:620px;margin:0 0 28px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:11px 22px;border-radius:12px;font-weight:700;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;transition:.2s}
+    .btn.primary{background:var(--green);color:#04130e;border-color:var(--green)}.btn:hover{transform:translateY(-3px)}
+    section{padding:82px 0}
+    .section-head{margin-bottom:30px}.kicker{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:1px}
+    h2{font-size:clamp(27px,4vw,38px);margin:5px 0 8px}.sub{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:290px 1fr;gap:38px;align-items:center}
+    .profile-frame{padding:9px;border:1px solid rgba(0,230,160,.35);border-radius:24px;background:linear-gradient(145deg,rgba(0,230,160,.12),rgba(66,200,255,.04))}
+    .profile-frame img{display:block;width:100%;height:360px;object-fit:cover;object-position:center 28%;border-radius:17px}
+    .about-copy p{color:#b9c6cc;margin:12px 0}
+    .tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.tag{font-size:13px;color:#c8d8de;background:#111d26;border:1px solid var(--line);padding:5px 12px;border-radius:30px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(150deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:24px;min-height:210px;transition:.2s}
+    .card:hover{border-color:rgba(0,230,160,.45);transform:translateY(-4px)}
+    .icon{font-size:25px;color:var(--green)}.card h3{margin:8px 0;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .skills{display:flex;flex-wrap:wrap;gap:12px}.skill{background:#101a23;border:1px solid var(--line);border-radius:12px;padding:10px 17px;color:#d8e4e8}
+    .contact-box{background:linear-gradient(120deg,rgba(0,230,160,.1),rgba(66,200,255,.05));border:1px solid rgba(0,230,160,.22);border-radius:22px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .contact-box p{color:var(--muted);margin:5px 0 0}
+    .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .socials a{border:1px solid var(--line);background:#101922;padding:8px 14px;border-radius:10px;color:#d5e0e4;font-size:14px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:#82939c;font-size:13px;text-align:center}
+    .ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+    @media(max-width:760px){.links{display:none;position:absolute;top:72px;right:4%;left:4%;padding:18px;background:#101922;border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:12px}.links.open{display:flex}.menu{display:block}.hero{min-height:560px}.hero-content{padding:70px 0}.about-grid{grid-template-columns:1fr}.profile-frame{max-width:300px}.cards{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}section{padding:62px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">ZAKARIA<span> MG</span></a>
+      <div class="links" id="navLinks">
+        <a href="#home">الرئيسية</a><a href="#about">من أنا</a><a href="#services">خدماتي</a><a href="#skills">مهاراتي</a><a href="#contact">تواصل معي</a>
+      </div>
+      <button class="menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/cover-hello.jpg" alt="">
+      <img src="assets/cover-collage.jpg" alt="">
+      <img src="assets/cover-scene.jpg" alt="">
+    </div>
+    <div class="wrap hero-content">
+      <span class="eyebrow">● متاح للمشاريع والتعاون</span>
+      <h1>Hi, I'm <span>Zakaria MG</span></h1>
+      <p>مبرمج ومطور مهتم ببناء مواقع الويب والتطبيقات والبوتات، وبمجال الأمن السيبراني واختبار الحماية بشكل أخلاقي وبإذن أصحاب الأنظمة.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">تواصل معي ↗</a>
+        <a class="btn" href="#services">اكتشف خدماتي</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="profile-frame"><img src="assets/profile.jpg" alt="صورة Zakaria MG الشخصية"></div>
+      <div class="about-copy">
+        <div class="section-head"><span class="kicker">ABOUT ME</span><h2>من أنا؟</h2></div>
+        <p>أنا <strong class="ltr">Zakaria MG</strong>، مبرمج ومطور أحب تحويل الأفكار إلى مشاريع رقمية عملية. أعمل على تطوير حلول عصرية تجمع بين التصميم الجيد والأداء والاهتمام بالتفاصيل.</p>
+        <p>أهتم أيضاً بالأمن السيبراني، وأقدم خدمات الفحص الأمني والتوعية وتحسين حماية المواقع والأنظمة ضمن نطاق قانوني وبموافقة واضحة.</p>
+        <div class="tags"><span class="tag">Web Developer</span><span class="tag">App Developer</span><span class="tag">Bot Developer</span><span class="tag">Cybersecurity</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">WHAT I OFFER</span><h2>خدماتي</h2><p class="sub">أساعدك على بناء مشروعك الرقمي من الفكرة إلى التنفيذ.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">⌘</div><h3>برمجة وتطوير المواقع</h3><p>تصميم وتطوير مواقع تعريفية وتجارية وصفحات هبوط متجاوبة مع الهاتف والكمبيوتر.</p></article>
+        <article class="card"><div class="icon">▣</div><h3>تطوير التطبيقات</h3><p>إنشاء تطبيقات وخدمات رقمية بواجهات واضحة وتجربة استخدام سهلة.</p></article>
+        <article class="card"><div class="icon">⌁</div><h3>برمجة البوتات</h3><p>تطوير بوتات Telegram وأتمتة المهام والردود وإدارة المجتمعات.</p></article>
+        <article class="card"><div class="icon">⌕</div><h3>الأمن السيبراني</h3><p>فحص أمني واختبار اختراق مصرح به، مع توثيق الثغرات واقتراح طرق معالجتها.</p></article>
+        <article class="card"><div class="icon">⛨</div><h3>حماية وتحسين الأنظمة</h3><p>مراجعة إعدادات الأمان وتقوية الحماية وتقليل المخاطر الشائعة.</p></article>
+        <article class="card"><div class="icon">✦</div><h3>حلول حسب الطلب</h3><p>إذا كانت لديك فكرة أو تحتاج إلى أداة مخصصة، تواصل معي لمناقشة التفاصيل.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">TOOLS & TECHNOLOGIES</span><h2>مجالات واهتمامات تقنية</h2><p class="sub">يمكن تحديث هذه القائمة حسب التقنيات التي تستخدمها فعلياً.</p></div>
+      <div class="skills"><span class="skill">HTML / CSS</span><span class="skill">JavaScript</span><span class="skill">Python</span><span class="skill">Web Development</span><span class="skill">Telegram Bots</span><span class="skill">Linux</span><span class="skill">Networking</span><span class="skill">Cybersecurity</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div><span class="kicker">LET'S TALK</span><h2>لديك مشروع؟ لنتحدث.</h2><p>راسلني على Telegram لمناقشة الخدمات والتفاصيل والأسعار.</p></div>
+        <a class="btn primary" href="https://t.me/YourTelegramUsername" target="_blank" rel="noopener">راسلني على Telegram ↗</a>
+      </div>
+      <div class="socials">
+        <!-- استبدل الروابط التالية بروابط حساباتك الحقيقية -->
+        <a href="https://t.me/YourTelegramUsername" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://github.com/YourGitHubUsername" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/YourInstagramUsername/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/YourFacebookUsername" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> <span class="ltr">Zakaria MG</span> — جميع الحقوق محفوظة.</div></footer>
 <script>
-const $=id=>document.getElementById(id), KEY='academy_programmers_local_v1', ADMIN_CODE='/@D0R00R0';
-let data={users:[],courses:[],branches:[],vipCodes:[],currentUser:null,aboutImage:''}, pendingVipCourse=null;
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)data={...data,...saved}}catch(e){console.warn(e)}; if(!Array.isArray(data.users))data.users=[];if(!Array.isArray(data.courses))data.courses=[];if(!Array.isArray(data.branches))data.branches=[];if(!Array.isArray(data.vipCodes))data.vipCodes=[]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('مساحة التخزين ممتلئة. جرّب صورة أصغر.')}}
-function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function id(){return 'AP-'+Math.random().toString(36).slice(2,8).toUpperCase()}
-function showLogin(){$('loginModal').classList.add('show')}function closeLogin(){$('loginModal').classList.remove('show')}
-function user(){return data.users.find(u=>u.id===data.currentUser)||null}
-function syncHeader(){const u=user();$('accountBtn').textContent=u?(u.name+' · '+u.id):'تسجيل الدخول';$('userCount').textContent=data.users.length;$('courseCount').textContent=data.courses.filter(c=>c.published).length}
-$('accountBtn').onclick=()=>{if(user()){if(user().admin)openAdmin();else toast('رقم المستخدم: '+user().id)}else showLogin()};
-$('loginForm').onsubmit=e=>{e.preventDefault();let name=$('displayName').value.trim(),code=$('adminCode').value.trim();if(!name)return;let u=data.users.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!u){u={id:id(),name,admin:code===ADMIN_CODE,createdAt:new Date().toISOString(),access:[]};data.users.push(u)}else if(code===ADMIN_CODE)u.admin=true;data.currentUser=u.id;save();closeLogin();$('adminCode').value='';syncHeader();if(u.admin)openAdmin();else toast('أهلاً '+u.name+' — رقمك: '+u.id)};
-function renderCourses(){let el=$('courseGrid'),items=data.courses.filter(c=>c.published);el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">لا توجد كورسات منشورة حالياً. يمكن للمدير إضافتها من لوحة الإدارة.</div>';return}items.forEach(c=>{let d=document.createElement('article');d.className='card';d.innerHTML=(c.image?'<img src="'+c.image+'" alt="">':'')+'<span class="pill">'+esc(c.category||'عام')+'</span> '+(c.access==='vip'?'<span class="pill vip">VIP</span>':'<span class="pill">مجاني</span>')+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.description||'')+'</p><b class="green">'+(c.access==='vip'?esc(c.price||'مدفوع'):'مجاني')+'</b><div style="margin-top:12px"><button class="btn primary" data-open="'+c.id+'">عرض الكورس</button></div>';el.appendChild(d)});el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCourse(b.dataset.open))}
-function renderBranches(){let el=$('branchGrid');el.innerHTML='';if(!data.branches.length){el.innerHTML='<div class="empty">لا توجد أقسام مضافة حالياً.</div>';return}data.branches.forEach(b=>{let d=document.createElement('article');d.className='card';d.innerHTML='<h3>'+esc(b.title)+'</h3><p>'+esc(b.description||'')+'</p>';el.appendChild(d)})}
-function openCourse(cid){const c=data.courses.find(x=>x.id===cid);if(!c)return;$('courseDetail').classList.add('active');$('courseContent').innerHTML='<h2>'+esc(c.title)+'</h2><p class="muted">'+esc(c.description||'')+'</p><div id="lessons"></div>';$('courseDetail').scrollIntoView({behavior:'smooth'});if(!user()){toast('سجّل الدخول أولاً');showLogin();return}if(c.access==='vip'&&!user().access.includes(cid)){$('vipModal').classList.add('show');pendingVipCourse=cid;$('lessons').innerHTML='<div class="notice">هذا الكورس مدفوع. أدخل كود VIP صالحاً لفتحه، أو تواصل مع فريق المشرفين.</div><a class="btn" href="https://t.me/Fsocaity404" target="_blank">التواصل مع المشرفين</a>';return}let ls=(c.lessons||[]).slice().sort((a,b)=>a.order-b.order);$('lessons').innerHTML=ls.length?ls.map((l,i)=>'<article class="lesson"><b>'+(i+1)+'. '+esc(l.title)+'</b><p class="muted">'+esc(l.content||'')+'</p>'+(l.video?'<a class="btn" href="'+esc(l.video)+'" target="_blank" rel="noopener">مشاهدة الفيديو</a>':'')+'</article>').join(''):'<div class="empty">لم تتم إضافة دروس لهذا الكورس بعد.</div>'}
-$('backCourses').onclick=()=>{$('courseDetail').classList.remove('active');$('courses').scrollIntoView({behavior:'smooth'})};$('cancelVip').onclick=()=>$('vipModal').classList.remove('show');$('redeemVip').onclick=()=>{let code=$('vipInput').value.trim().toUpperCase(),v=data.vipCodes.find(x=>x.code.toUpperCase()===code&&x.course===pendingVipCourse&&x.used<x.max);if(!v){toast('الرمز غير صالح أو استُخدم بالكامل');return}v.used++;let u=user();if(!u){toast('سجّل الدخول أولاً');return}u.access.push(pendingVipCourse);save();$('vipModal').classList.remove('show');$('vipInput').value='';toast('تم تفعيل الوصول لهذا الكورس');openCourse(pendingVipCourse)};
-function openAdmin(){if(!user()?.admin){toast('هذه الصفحة للمدير فقط');return}$('adminPanel').classList.add('show');$('adminInfo').textContent='المستخدم: '+user().name+' · '+user().id;refreshAdmin()}
-$('closeAdmin').onclick=()=>$('adminPanel').classList.remove('show');
-function refreshAdmin(){const allc=data.courses,allb=data.branches;$('adminStats').textContent='المستخدمون المحفوظون على هذا المتصفح: '+data.users.length+' | الكورسات: '+allc.length+' | الأقسام: '+allb.length;$('adminCourseList').innerHTML='<h4>الكورسات الموجودة</h4>'+allc.map(c=>'<div class="rowitem"><span>'+esc(c.title)+'</span><span><button class="btn" data-editcourse="'+c.id+'">تعديل</button> <button class="btn danger" data-delcourse="'+c.id+'">حذف</button></span></div>').join('');$('adminBranchList').innerHTML=allb.map(b=>'<div class="rowitem"><span>'+esc(b.title)+'</span><span><button class="btn" data-editbranch="'+b.id+'">تعديل</button> <button class="btn danger" data-delbranch="'+b.id+'">حذف</button></span></div>').join('');let opts=allc.map(c=>'<option value="'+c.id+'">'+esc(c.title)+'</option>').join('');$('lessonCourse').innerHTML=opts;$('vipCourse').innerHTML=allc.filter(c=>c.access==='vip').map(c=>'<option value="'+c.id+'">'+esc(c.title)+'</option>').join('');$('adminLessonList').innerHTML=allc.map(c=>'<div><b>'+esc(c.title)+'</b>'+(c.lessons||[]).map(l=>'<div class="rowitem"><span>'+esc(l.title)+'</span><button class="btn danger" data-dellesson="'+c.id+'|'+l.id+'">حذف</button></div>').join('')).join('');$('userList').innerHTML=data.users.map(u=>'<div class="rowitem"><span>'+esc(u.name)+' — '+u.id+(u.admin?' (مدير)':'')+'</span></div>').join('');document.querySelectorAll('[data-editcourse]').forEach(b=>b.onclick=()=>editCourse(allc.find(c=>c.id===b.dataset.editcourse)));document.querySelectorAll('[data-delcourse]').forEach(b=>b.onclick=()=>{if(confirm('حذف الكورس؟')){data.courses=data.courses.filter(c=>c.id!==b.dataset.delcourse);save();refreshAdmin();renderAll()}});document.querySelectorAll('[data-editbranch]').forEach(b=>b.onclick=()=>{let x=allb.find(x=>x.id===b.dataset.editbranch);$('branchId').value=x.id;$('bTitle').value=x.title;$('bDescription').value=x.description||''});document.querySelectorAll('[data-delbranch]').forEach(b=>b.onclick=()=>{data.branches=data.branches.filter(x=>x.id!==b.dataset.delbranch);save();refreshAdmin();renderBranches()});document.querySelectorAll('[data-dellesson]').forEach(b=>b.onclick=()=>{let [cid,lid]=b.dataset.dellesson.split('|'),c=data.courses.find(x=>x.id===cid);c.lessons=c.lessons.filter(l=>l.id!==lid);save();refreshAdmin()})}
-function editCourse(c){$('courseId').value=c.id;$('aTitle').value=c.title;$('aCategory').value=c.category||'';$('aAccess').value=c.access;$('aPrice').value=c.price||'';$('aDescription').value=c.description||'';$('aPublished').checked=c.published;toast('تم تحميل بيانات الكورس للتعديل')}
-function fileData(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let max=1000,scale=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*scale),h=Math.round(im.height*scale),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);cb(cv.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)}
-$('saveCourse').onclick=()=>{let title=$('aTitle').value.trim();if(!title)return toast('اكتب اسم الكورس');let idv=$('courseId').value,c=data.courses.find(x=>x.id===idv)||{id:id(),lessons:[]};Object.assign(c,{title,category:$('aCategory').value.trim(),access:$('aAccess').value,price:$('aPrice').value.trim(),description:$('aDescription').value.trim(),published:$('aPublished').checked});const finish=img=>{if(img)c.image=img;if(!idv)data.courses.unshift(c);save();['courseId','aTitle','aCategory','aPrice','aDescription','aImage'].forEach(x=>$(x).value='');refreshAdmin();renderAll();toast('تم حفظ الكورس')};if($('aImage').files[0])fileData($('aImage').files[0],finish);else finish(null)};
-$('saveBranch').onclick=()=>{let title=$('bTitle').value.trim();if(!title)return toast('اكتب اسم القسم');let bid=$('branchId').value,b=data.branches.find(x=>x.id===bid);if(!b){b={id:id()};data.branches.push(b)}b.title=title;b.description=$('bDescription').value.trim();$('branchId').value=$('bTitle').value=$('bDescription').value='';save();refreshAdmin();renderBranches();toast('تم حفظ القسم')};
-$('saveLesson').onclick=()=>{let c=data.courses.find(x=>x.id===$('lessonCourse').value),title=$('lessonTitle').value.trim();if(!c||!title)return toast('اختر كورساً واكتب عنوان الدرس');c.lessons=c.lessons||[];c.lessons.push({id:id(),title,content:$('lessonBody').value.trim(),video:$('lessonVideo').value.trim(),order:Number($('lessonOrder').value)||1});$('lessonTitle').value=$('lessonBody').value=$('lessonVideo').value='';save();refreshAdmin();toast('تمت إضافة الدرس')};
-$('createVip').onclick=()=>{let course=$('vipCourse').value,code=$('vipCode').value.trim(),max=Math.max(1,Number($('vipUses').value)||1);if(!course||!code)return toast('اختر كورساً واكتب الرمز');if(data.vipCodes.some(x=>x.code.toUpperCase()===code.toUpperCase()))return toast('هذا الرمز موجود مسبقاً');data.vipCodes.push({code,course,max,used:0});save();$('vipResult').textContent='تم إنشاء الرمز: '+code+' — الاستخدامات: '+max;$('vipCode').value='';toast('تم إنشاء كود VIP')};
-$('uploadAbout').onclick=()=>{let f=$('aboutImage').files[0];if(!f)return toast('اختر صورة أولاً');fileData(f,src=>{data.aboutImage=src;save();$('portrait').src=src;toast('تم تحديث الصورة')})};
-$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='academy-programmers-backup.json';a.click();URL.revokeObjectURL(a.href)};
-function renderAll(){renderCourses();renderBranches();syncHeader()}function init(){load();if(data.aboutImage)$('portrait').src=data.aboutImage;renderAll();if(!user())setTimeout(showLogin,500)}init();
-</script></body></html>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
