@@ -86,6 +86,9 @@ footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var
 .extra-course-media{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:10px}
 @media(max-width:560px){.admin-panel{padding:8px}.admin-inner{padding:15px}.admin-row{align-items:flex-start;flex-direction:column}}
 
+
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:800px;margin:auto}.social-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px;transition:.2s}.social-card:hover{transform:translateY(-4px);border-color:var(--green)}.social-card img{width:64px;height:64px;object-fit:contain}.social-card span{font-weight:800;color:var(--text)}.social-card small{color:var(--muted)}.empty-courses{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.course-vip{display:flex;flex-direction:column;gap:8px;margin-top:12px}.course-vip input{width:100%;padding:11px;border-radius:8px;background:#080d0a;border:1px solid #344238;color:white}.vip-message{font-size:12px;color:#ffb4b4;min-height:18px}.admin-field-label{display:block;color:var(--muted);font-size:12px;margin-top:8px}.course-locked{filter:saturate(.7)}@media(max-width:560px){.social-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -94,7 +97,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var
 <header class="top"><nav class="container">
 <a class="brand" href="#home">&lt;/ZAKARIA MG&gt;</a>
 <button class="menu" id="menu" aria-label="القائمة" aria-expanded="false">☰</button>
-<div class="navlinks" id="links"><a href="#about">من أنا</a><a href="#courses">الدورات</a><a href="#services">الخدمات</a><a href="#contact">تواصل</a></div>
+<div class="navlinks" id="links"><a href="#about">من أنا</a><a href="#courses">الدورات</a><a href="#services">الخدمات</a><a href="#social">حساباتي</a><a href="#contact">تواصل</a></div>
 </nav></header>
 
 <header class="hero" id="home"><div class="hero-inner">
@@ -117,12 +120,15 @@ footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var
 
 <section id="courses"><div class="container">
 <div class="heading"><div class="kicker">LEARN SOMETHING NEW</div><h2>ماذا تريد <span>أن تتعلم؟</span></h2><p>اختر دورة وابدأ التعلم خطوة بخطوة.</p></div>
-<div class="cards">
-<article class="card"><img src="assets/python-course.svg" alt="صورة توضيحية لكورس Python"><div class="card-body"><span class="tag">FREE COURSE</span><h3>🐍 Python للمبتدئين</h3><p>ابدأ من الصفر وتعرف على أساسيات لغة بايثون ومفاهيم البرمجة.</p><div class="price">مجاني 100%</div><a class="btn primary" href="https://t.me/Fsocaity/621" target="_blank" rel="noopener">شاهد الكورس المجاني ↗</a></div></article>
-<article class="card"><img src="assets/termux-course.svg" alt="صورة توضيحية لكورس Termux"><div class="card-body"><span class="tag">TERMUX COURSE</span><h3>📱 تعلم Termux</h3><p>تعرف على واجهة Termux، أوامر لينكس الأساسية، إدارة الحزم وتشغيل Python على الهاتف في بيئة آمنة.</p><div class="price">اسأل عن توفر الدورة</div><a class="btn outline" href="https://t.me/D0R00R0" target="_blank" rel="noopener">تفاصيل الكورس ↗</a></div></article>
-<article class="card"><img src="assets/zakaria.jpg" alt="صورة شخصية"><div class="card-body"><span class="tag">PREMIUM</span><h3>🔥 Python المتقدم</h3><p>تعمق في بايثون، الأتمتة، المكتبات وبناء مشاريع تطبيقية.</p><div class="price">مدفوع — تواصل للسعر</div><a class="btn outline" href="https://t.me/D0R00R0" target="_blank" rel="noopener">استفسر عن الاشتراك ↗</a></div></article>
-</div></div></section>
+<div class="cards" id="courseCards"><div class="empty-courses">لا توجد دورات حالياً. سيتم نشر الدورات الجديدة هنا قريباً.</div></div>
 
+<section id="social"><div class="container">
+<div class="heading"><div class="kicker">FIND ME ONLINE</div><h2>حساباتي على <span>التواصل الاجتماعي</span></h2><p>اضغط على أي بطاقة للانتقال مباشرة إلى حسابي.</p></div>
+<div class="social-grid">
+<a class="social-card" href="https://www.facebook.com/D0R00R0.382999" target="_blank" rel="noopener"><img src="assets/facebook.svg" alt="Facebook"><span>Facebook</span><small>تابع حسابي</small></a>
+<a class="social-card" href="https://www.instagram.com/dev_zdka?jplx=MWplZmRiM3h4eGx1ag==" target="_blank" rel="noopener"><img src="assets/instagram.svg" alt="Instagram"><span>Instagram</span><small>شاهد منشوراتي</small></a>
+<a class="social-card" href="https://t.me/D0R00R0" target="_blank" rel="noopener"><img src="assets/telegram.svg" alt="Telegram"><span>Telegram</span><small>راسلني مباشرة</small></a>
+</div></div></section>
 <section id="services"><div class="container">
 <div class="heading"><div class="kicker">MY SERVICES</div><h2>خدمات <span>برمجية</span></h2><p>مشاريع تقنية مخصصة حسب الطلب.</p></div>
 <div class="services"><h3>سلام عليكم شبيبة ☕💤</h3><p>متوفر تطوير وبرمجة خدمات رقمية وتقنية بأسعار مناسبة.</p>
@@ -130,7 +136,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var
 <p>الأسعار حسب المشروع • الدفع: د.ج / USDT / نجوم تلغرام</p><div style="margin-top:18px"><a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">اطلب خدمتك عبر تلغرام ↗</a></div>
 </div></div></section>
 
-<section id="contact"><div class="container"><div class="contact"><div class="kicker">GET IN TOUCH</div><h2>لديك فكرة؟ لنعمل عليها 🚀</h2><p>للاستفسارات أو الدورات أو طلب مشروع برمجي، تواصل معي.</p><div class="actions"><a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">حساب تلغرام</a><a class="btn outline" href="https://t.me/Fsocaity" target="_blank" rel="noopener">قناة Fsocaity</a></div></div></div></section>
+<section id="contact"><div class="container"><div class="contact"><div class="kicker">GET IN TOUCH</div><h2>لديك فكرة؟ لنعمل عليها 🚀</h2><p>للاستفسارات أو الدورات أو طلب مشروع برمجي، تواصل معي.</p><div class="actions"><a class="btn primary" href="https://t.me/D0R00R0" target="_blank" rel="noopener">حساب تلغرام</a><a class="btn outline" href="https://t.me/Fsocaity404" target="_blank" rel="noopener">فريق المشرفين</a></div></div></div></section>
 </main>
 <footer>© 2026 <b>Zakaria MG</b> — جميع الحقوق محفوظة.</footer>
 <script>
@@ -139,6 +145,6 @@ menu.addEventListener('click',()=>{const open=links.classList.toggle('open');men
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 </script>
 </div>
-<div id="adminPanel" class="admin-panel" style="display:none"><div class="admin-inner"><div class="admin-actions"><button id="closeAdmin">إغلاق اللوحة</button><button id="logoutSite" type="button">تسجيل الخروج</button></div><h2>لوحة تحكم Zakaria MG</h2><p class="admin-note">تنبيه: هذا إصدار HTML فقط. صلاحية /@D0R00R0 ليست حماية حقيقية، وإضافات الدورات تُحفظ في متصفح هذا الجهاز فقط ولا تظهر للزوار الآخرين. للحماية والنشر العام نحتاج خادماً وقاعدة بيانات.</p><h3>إضافة دورة جديدة</h3><form id="addCourseForm"><input id="newCourseTitle" placeholder="اسم الدورة" required><input id="newCourseTag" placeholder="التصنيف، مثال Python أو Termux"><textarea id="newCourseDesc" rows="3" placeholder="وصف الدورة"></textarea><input id="newCoursePrice" placeholder="السعر أو مجاني"><input id="newCourseImage" type="file" accept="image/*"><input id="newCourseFile" type="file" accept="video/*,.pdf,image/*"><button class="btn primary" type="submit">إضافة الدورة</button></form><h3>إدارة الدورات</h3><div id="manageCourses"></div></div></div>
+<div id="adminPanel" class="admin-panel" style="display:none"><div class="admin-inner"><div class="admin-actions"><button id="closeAdmin">إغلاق اللوحة</button><button id="logoutSite" type="button">تسجيل الخروج</button></div><h2>لوحة تحكم Zakaria MG</h2><p class="admin-note">تنبيه: هذه نسخة HTML تجريبية؛ بيانات الدورات وأكواد VIP تُحفظ في هذا المتصفح فقط. لا تستخدم أكواداً مهمة قبل ربط الموقع بخادم وقاعدة بيانات لحماية الأكواد والملفات.</p><h3>إضافة دورة جديدة</h3><form id="addCourseForm"><input id="newCourseTitle" placeholder="اسم الدورة" required><input id="newCourseTag" placeholder="التصنيف، مثال Python أو Termux"><textarea id="newCourseDesc" rows="3" placeholder="وصف الدورة"></textarea><input id="newCoursePrice" placeholder="السعر أو عبارة مجاني"><label class="admin-field-label" for="newCourseAccess">نوع الدورة</label><select id="newCourseAccess"><option value="free">مجانية — متاحة للجميع</option><option value="paid">مدفوعة — تتطلب كود VIP</option></select><input id="newCourseVip" placeholder="كود VIP الخاص بهذه الدورة (للمدفوعة)"><label class="admin-field-label" for="newCourseImage">الصورة المصغرة للدورة</label><input id="newCourseImage" type="file" accept="image/*"><label class="admin-field-label" for="newCourseFile">ملف الدورة أو الفيديو</label><input id="newCourseFile" type="file" accept="video/*,.pdf,image/*"><button class="btn primary" type="submit">إضافة الدورة</button></form><h3>إدارة الدورات</h3><div id="manageCourses"></div></div></div>
 <script src="admin.js"></script>
 </body></html>

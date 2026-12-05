@@ -1,78 +1,20 @@
 (() => {
-const ADMIN_NAME = "/@D0R00R0";
-const $ = id => document.getElementById(id);
-const DB_NAME = "ZakariaMGCourseFiles";
-let db;
-function openDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB_NAME,1);
-  req.onupgradeneeded=()=>req.result.createObjectStore("files");
-  req.onsuccess=()=>{db=req.result;resolve(db)};
-  req.onerror=()=>reject(req.error);
- });
-}
-function filePut(key,file){return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(file,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
-function fileGet(key){return new Promise((resolve,reject)=>{const r=db.transaction("files").objectStore("files").get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-function fileDelete(key){return new Promise(resolve=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(key);tx.oncomplete=resolve;});}
-const readCourses=()=>JSON.parse(localStorage.getItem("zmg_courses")||"[]");
-const saveCourses=x=>localStorage.setItem("zmg_courses",JSON.stringify(x));
-function showSite(name){
- $("authScreen").style.display="none";$("siteContent").style.display="block";
- let greeting=document.getElementById("visitorGreeting");
- if(!greeting){greeting=document.createElement("div");greeting.id="visitorGreeting";greeting.style.cssText="position:fixed;bottom:18px;right:18px;z-index:40;background:#111713;border:1px solid #39f28b66;border-radius:30px;padding:7px 14px;font-size:12px;color:#39f28b";document.body.append(greeting);}
- greeting.textContent="مرحباً، "+name;
- if(name===ADMIN_NAME){const b=document.createElement("button");b.className="admin-launch";b.textContent="⚙ لوحة الإدارة";b.onclick=()=>openAdmin();document.body.append(b);}
- renderExtraCourses();
-}
-$("authForm").addEventListener("submit",e=>{
- e.preventDefault();const name=$("visitorName").value.trim();
- if(name.length<1){$("authError").textContent="اكتب اسم المستخدم أولاً.";return;}
- sessionStorage.setItem("zmg_user",name);showSite(name);
-});
-function openAdmin(){ $("adminPanel").style.display="block";renderManager(); }
-$("closeAdmin").onclick=()=>{$("adminPanel").style.display="none";};
-$("logoutSite").onclick=()=>{sessionStorage.removeItem("zmg_user");location.reload();};
-$("addCourseForm").addEventListener("submit",async e=>{
- e.preventDefault();
- try{
-  const id="c_"+Date.now(), image=$("newCourseImage").files[0], lesson=$("newCourseFile").files[0];
-  if(image)await filePut(id+"_image",image);
-  if(lesson)await filePut(id+"_file",lesson);
-  const courses=readCourses();
-  courses.push({id,title:$("newCourseTitle").value.trim(),tag:$("newCourseTag").value.trim()||"COURSE",desc:$("newCourseDesc").value.trim(),price:$("newCoursePrice").value.trim(),hasImage:!!image,hasFile:!!lesson});
-  saveCourses(courses);e.target.reset();renderManager();renderExtraCourses();alert("تمت إضافة الدورة على هذا المتصفح.");
- }catch(err){alert("تعذر حفظ الملفات. قد تكون مساحة المتصفح غير كافية.");}
-});
-async function renderManager(){
- const root=$("manageCourses");root.replaceChildren();
- const courses=readCourses();
- if(!courses.length){root.textContent="لم تضف دورات بعد.";return;}
- for(const c of courses){
-  const row=document.createElement("div");row.className="admin-row";
-  const info=document.createElement("span");info.textContent=c.title+" — "+(c.price||"");
-  const del=document.createElement("button");del.className="delete";del.textContent="حذف";
-  del.onclick=async()=>{if(confirm("هل تريد حذف هذه الدورة؟")){await fileDelete(c.id+"_image");await fileDelete(c.id+"_file");saveCourses(readCourses().filter(x=>x.id!==c.id));renderManager();renderExtraCourses();}};
-  row.append(info,del);root.append(row);
- }
-}
-async function renderExtraCourses(){
- const host=document.querySelector("#courses .cards");if(!host)return;
- host.querySelectorAll("[data-extra-course]").forEach(x=>x.remove());
- for(const c of readCourses()){
-  const card=document.createElement("article");card.className="card";card.dataset.extraCourse="1";
-  if(c.hasImage){const f=await fileGet(c.id+"_image");if(f){const img=document.createElement("img");img.className="extra-course-media";img.alt=c.title;img.src=URL.createObjectURL(f);card.append(img);}}
-  const body=document.createElement("div");body.className="card-body";
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=c.tag;
-  const h=document.createElement("h3");h.textContent=c.title;
-  const p=document.createElement("p");p.textContent=c.desc;
-  const price=document.createElement("div");price.className="price";price.textContent=c.price;
-  body.append(tag,h,p,price);
-  if(c.hasFile){const f=await fileGet(c.id+"_file");if(f){const url=URL.createObjectURL(f);const a=document.createElement("a");a.className="btn primary";a.href=url;a.target="_blank";a.rel="noopener";a.textContent=f.type.startsWith("video/")?"مشاهدة / فتح الدرس":"فتح ملف الدورة";body.append(a);}}
-  card.append(body);host.append(card);
- }
-}
-openDB().then(()=>{
- const saved=sessionStorage.getItem("zmg_user");
- if(saved)showSite(saved);
-}).catch(()=>{const saved=sessionStorage.getItem("zmg_user");if(saved)showSite(saved);});
+const ADMIN_NAME="/@D0R00R0", PURCHASE_URL="https://t.me/Fsocaity404";
+const $=id=>document.getElementById(id), DB_NAME="ZakariaMGCourseFiles";let db;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function filePut(k,f){return new Promise((res,rej)=>{const t=db.transaction("files","readwrite");t.objectStore("files").put(f,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function fileGet(k){return new Promise((res,rej)=>{const r=db.transaction("files").objectStore("files").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function fileDelete(k){return new Promise(res=>{const t=db.transaction("files","readwrite");t.objectStore("files").delete(k);t.oncomplete=res})}
+const read=()=>JSON.parse(localStorage.getItem("zmg_courses")||"[]"),save=x=>localStorage.setItem("zmg_courses",JSON.stringify(x));
+function showSite(name){$("authScreen").style.display="none";$("siteContent").style.display="block";let g=$("visitorGreeting");if(!g){g=document.createElement("div");g.id="visitorGreeting";g.style.cssText="position:fixed;bottom:18px;right:18px;z-index:40;background:#111713;border:1px solid #39f28b66;border-radius:30px;padding:7px 14px;font-size:12px;color:#39f28b";document.body.append(g)}g.textContent="مرحباً، "+name;if(name===ADMIN_NAME&&!$("adminLaunch")){const b=document.createElement("button");b.id="adminLaunch";b.className="admin-launch";b.textContent="⚙ لوحة الإدارة";b.onclick=openAdmin;document.body.append(b)}renderCourses()}
+$("authForm").addEventListener("submit",e=>{e.preventDefault();const n=$("visitorName").value.trim();if(!n)return;sessionStorage.setItem("zmg_user",n);showSite(n)});
+function openAdmin(){$("adminPanel").style.display="block";renderManager()}
+$("closeAdmin").onclick=()=>$("adminPanel").style.display="none";$("logoutSite").onclick=()=>{sessionStorage.removeItem("zmg_user");location.reload()};
+$("newCourseAccess").addEventListener("change",()=>{$("newCourseVip").style.display=$("newCourseAccess").value==="paid"?"block":"none"});
+$("addCourseForm").addEventListener("submit",async e=>{e.preventDefault();const paid=$("newCourseAccess").value==="paid",vip=$("newCourseVip").value.trim();if(paid&&!vip){alert("أدخل كود VIP للدورة المدفوعة.");return}try{const id="c_"+Date.now(),img=$("newCourseImage").files[0],lesson=$("newCourseFile").files[0];if(img)await filePut(id+"_image",img);if(lesson)await filePut(id+"_file",lesson);const a=read();a.push({id,title:$("newCourseTitle").value.trim(),tag:$("newCourseTag").value.trim()||"COURSE",desc:$("newCourseDesc").value.trim(),price:$("newCoursePrice").value.trim()||(paid?"مدفوعة":"مجانية"),access:paid?"paid":"free",vipCode:paid?vip:"",hasImage:!!img,hasFile:!!lesson});save(a);e.target.reset();$("newCourseVip").style.display="block";renderManager();renderCourses();alert("تمت إضافة الدورة.")}catch(err){alert("تعذر حفظ الملفات؛ تحقق من مساحة المتصفح.")}});
+async function renderManager(){const root=$("manageCourses");root.replaceChildren();const a=read();if(!a.length){root.textContent="لا توجد دورات مضافة بعد.";return}for(const c of a){const row=document.createElement("div");row.className="admin-row";const info=document.createElement("span");info.textContent=c.title+" — "+(c.access==="paid"?"مدفوعة":"مجانية")+(c.access==="paid"?" — VIP: "+c.vipCode:"");const del=document.createElement("button");del.className="delete";del.textContent="حذف";del.onclick=async()=>{if(confirm("حذف هذه الدورة؟")){await fileDelete(c.id+"_image");await fileDelete(c.id+"_file");save(read().filter(x=>x.id!==c.id));renderManager();renderCourses()}};row.append(info,del);root.append(row)}}
+async function renderCourses(){const host=$("courseCards");if(!host)return;host.replaceChildren();const a=read();if(!a.length){const e=document.createElement("div");e.className="empty-courses";e.textContent="لا توجد دورات حالياً. ترقبوا الدورات الجديدة قريباً.";host.append(e);return}for(const c of a){const card=document.createElement("article");card.className="card";if(c.hasImage){const f=await fileGet(c.id+"_image");if(f){const im=document.createElement("img");im.alt="صورة "+c.title;im.src=URL.createObjectURL(f);card.append(im)}}const body=document.createElement("div");body.className="card-body";const tag=document.createElement("span");tag.className="tag";tag.textContent=c.access==="paid"?"VIP • PAID":"FREE COURSE";const h=document.createElement("h3");h.textContent=c.title;const p=document.createElement("p");p.textContent=c.desc||"";const price=document.createElement("div");price.className="price";price.textContent=c.price|| (c.access==="paid"?"مدفوعة":"مجانية");body.append(tag,h,p,price);
+if(c.access==="paid"){const gate=document.createElement("div");gate.className="course-vip";const input=document.createElement("input");input.placeholder="أدخل كود VIP";input.setAttribute("aria-label","كود VIP للدورة "+c.title);const msg=document.createElement("div");msg.className="vip-message";const unlock=document.createElement("button");unlock.className="btn primary";unlock.textContent="فتح الدورة بالكود";unlock.onclick=async()=>{if(input.value.trim()!==c.vipCode){msg.textContent="الكود غير صحيح. تواصل مع فريق المشرفين للحصول عليه.";return}msg.textContent="تم قبول الكود.";await addLessonLink(body,c)};const buy=document.createElement("a");buy.className="btn outline";buy.href=PURCHASE_URL;buy.target="_blank";buy.rel="noopener";buy.textContent="شراء كود VIP من فريق المشرفين";gate.append(input,unlock,msg,buy);body.append(gate)}else{await addLessonLink(body,c)}card.append(body);host.append(card)}}
+async function addLessonLink(body,c){if(body.querySelector("[data-lesson-link]"))return;if(!c.hasFile)return;const f=await fileGet(c.id+"_file");if(!f)return;const url=URL.createObjectURL(f),a=document.createElement("a");a.dataset.lessonLink="1";a.className="btn primary";a.href=url;a.target="_blank";a.rel="noopener";a.textContent=f.type.startsWith("video/")?"مشاهدة الدرس":"فتح ملف الدورة";body.append(a)}
+openDB().then(()=>{const n=sessionStorage.getItem("zmg_user");if(n)showSite(n)}).catch(()=>{const n=sessionStorage.getItem("zmg_user");if(n)showSite(n)});
 })();
