@@ -13,7 +13,7 @@ main{max-width:720px;margin:auto;padding:16px}nav{display:flex;gap:8px;flex-wrap
 #me{max-width:340px;margin:auto}h2{margin:24px 0 8px}a.b{display:flex;gap:12px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:700}
 a.b i{font:900 20px Arial;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal}#ann{background:var(--acc);color:#1c1b18;border-radius:8px;padding:8px 12px}
 </style></head><body>
-<section id="gate"><h1>Hello world</h1><input id="nm" placeholder="ادخل اسمك للاستمرار" maxlength="40" aria-label="اسمك"><button id="go">دخول الموقع</button><div id="login" hidden><input id="em" type="email" placeholder="بريد المالك" dir="ltr"><input id="pw" type="password" placeholder="كلمة السر" dir="ltr"><button id="in">تسجيل دخول الأدمن</button></div><div id="msg" role="status"></div></section>
+<section id="gate"><h1>Hello world</h1><input id="nm" placeholder="ادخل اسمك للاستمرار" maxlength="40" aria-label="اسمك"><button id="go">دخول الموقع</button><div id="login" hidden><input id="pw" type="password" placeholder="كلمة السر" dir="ltr"><button id="in">تسجيل دخول الأدمن</button></div><div id="msg" role="status"></div></section>
 <main id="app" hidden><h2 id="hi"></h2><p id="ann" hidden></p>
 <nav><button class="q" data-t="courses">Zaki Courses Platform</button><button class="q" data-t="services">Random Services</button><button class="q" data-t="about">لمحة عن المطور</button><button class="q" data-t="admin" id="adm" hidden>لوحة التحكم</button></nav>
 <section id="list"><h2 id="lt"></h2><div class="g" id="grid"></div></section>
@@ -27,6 +27,8 @@ a.b i{font:900 20px Arial;width:38px;height:38px;border-radius:50%;display:grid;
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ضع بيانات مشروعك هنا
+const ADMIN_EMAIL='PUT_YOUR_EMAIL_HERE';
+const ADMIN_PASSWORD='Fsocai$y';
 const SUPABASE_URL='PUT_URL_HERE';
 const SUPABASE_KEY='PUT_ANON_KEY_HERE';
 const $=i=>document.getElementById(i),D={courses:[],services:[]};let db,owner=false,tab='courses',edit=null;
@@ -49,8 +51,10 @@ const shrink=f=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const c=do
 function enter(n){$('hi').textContent='أهلاً '+n;$('gate').hidden=true;$('app').hidden=false;draw();load();scrollTo(0,0)}
 $('go').onclick=()=>{const v=$('nm').value.trim();if(!v){$('msg').textContent='اكتب اسمك أولاً';return}
 if(v.replace(/[^a-z0-9]/gi,'').toUpperCase()=='D0R00R0'&&v.includes('@')){if(!sb){$('msg').textContent='لم يتم ربط قاعدة البيانات بعد';return}$('login').hidden=false;return}enter(v)};
-$('in').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
-if(r.error){$('msg').textContent='البريد أو كلمة السر غير صحيحة';return}owner=true;tab='admin';$('adm').hidden=false;$('pw').value='';enter('أيها المالك')};
+$('in').onclick=async()=>{if($('pw').value!==ADMIN_PASSWORD){$('msg').textContent='كلمة السر غير صحيحة';return}
+const r=await sb.auth.signInWithPassword({email:ADMIN_EMAIL,password:ADMIN_PASSWORD});
+if(r.error){$('msg').textContent='تعذر الدخول: تأكد من إعداد المستخدم في Supabase';return}owner=true;tab='admin';$('adm').hidden=false;$('pw').value='';enter('أيها المالك')};
+$('pw').onkeydown=e=>e.key=='Enter'&&$('in').click();
 $('nm').onkeydown=e=>e.key=='Enter'&&$('go').click();
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
 $('save').onclick=async()=>{const n=$('n').value.trim(),m=$('am');if(!n){m.textContent='اكتب الاسم';return}try{const f=$('im').files[0],free=$('ty').value=='مجاني';
